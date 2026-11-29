@@ -157,6 +157,7 @@ section { margin-top: 3rem; }
 .card-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
 .card-body .book { align-self: flex-start; margin-top: auto; }
 .card h2, .area h2 { font-size: 1.3rem; margin: 0 0 .45rem; }
+.card img.cover { width: auto; max-width: min(100%, 260px); height: auto; margin: 1.1rem auto 0; border-radius: 2px; box-shadow: 0 8px 18px rgba(27, 25, 21, .16); }
 .price-tag { font-weight: 700; font-size: 1.05rem; color: var(--accent); margin: 0 0 .5rem; }
 
 /* Stay */
