@@ -118,6 +118,18 @@ def external_urls(path: Path) -> list[str]:
     return urls
 
 
+def canonical_external(url: str) -> str:
+    """Amazon storefronts for the same /dp/ASIN count as one product link."""
+    match = re.match(
+        r"https?://(?:www\.)?amazon\.(?:com|es|fr|de|co\.uk|it|nl)/dp/([A-Z0-9]{10})(?:[/?#].*)?$",
+        url,
+        re.I,
+    )
+    if match:
+        return "amazon:/dp/" + match.group(1).upper()
+    return url
+
+
 def main() -> int:
     errors = []
     warn = []
@@ -171,7 +183,7 @@ def main() -> int:
             if lang != "en":
                 affiliate_pairs += 1
                 other = external_urls(path)
-                if other != en_ext:
+                if [canonical_external(url) for url in other] != [canonical_external(url) for url in en_ext]:
                     affiliate_mismatch += 1
                     if affiliate_mismatch <= 8:
                         en_set, ot_set = set(en_ext), set(other)
