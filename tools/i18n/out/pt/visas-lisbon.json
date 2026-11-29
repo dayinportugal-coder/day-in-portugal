@@ -206,12 +206,12 @@
   "It stands in a public square. You look at it without a ticket. The cathedral and the Capela dos Ossos are indoors and charged.": "Está numa praça pública. Vê-se sem bilhete. A Sé e a Capela dos Ossos são interiores e pagos.",
   "Évora day trip from Lisbon": "Excursão a Évora a partir de Lisboa",
   "Intercidades from Lisbon to Évora and the Roman temple in the walled centre.": "Intercidades de Lisboa a Évora e o templo romano no centro muralhado.",
-  "Lisbon airport to the city: metro, taxi or transfer | Day in Portugal": "Do aeroporto de Lisboa à cidade: metro, táxi ou transporte | Day in Portugal",
-  "How to get from Lisbon airport (LIS) to the centre: red-line metro to Saldanha, taxi, or a pre-booked transfer, and when each makes sense.": "Como ir do aeroporto de Lisboa (LIS) ao centro: metro da linha vermelha até Saldanha, táxi ou transporte reservado, e em que caso cada um faz sentido.",
-  "Lisbon airport to the centre — metro, taxi or transfer": "Do aeroporto de Lisboa ao centro — metro, táxi ou transporte",
+  "Lisbon Airport Transfer: Metro or Taxi | Day in Portugal": "Transfer do aeroporto de Lisboa: metro ou táxi | Day in Portugal",
+  "Lisbon airport (LIS) to the centre: metro to Saldanha in about 18 minutes for €1.92, a taxi, or a pre-booked car. Compare and book a fixed-price transfer.": "Do aeroporto de Lisboa (LIS) ao centro: metro até Saldanha em cerca de 18 minutos por 1,92 €, táxi, ou um carro pré-reservado. Compara e reserva um transfer a preço fixo.",
+  "Lisbon Airport Transfer: Metro, Taxi or Car": "Transfer do aeroporto de Lisboa: metro, táxi ou carro",
   "Humberto Delgado Airport (LIS)": "Aeroporto Humberto Delgado (LIS)",
-  "From Lisbon airport to your bed, without a taxi you do not need.": "Do aeroporto de Lisboa até à cama, sem um táxi de que não precise.",
-  "The airport station is on the red line, inside the walk from Terminal 1 arrivals. For most people that is the whole transfer. A pre-booked car earns its price late at night, with children, or with more bags than hands.": "A estação do aeroporto está na linha vermelha, no percurso a pé desde as chegadas do Terminal 1. Para a maior parte das pessoas, isso é todo o transporte. Um carro reservado justifica o preço tarde da noite, com crianças, ou com mais malas do que mãos.",
+  "Lisbon airport transfer: metro, taxi or a pre-booked car": "Transfer do aeroporto de Lisboa: metro, táxi ou carro pré-reservado",
+  "The airport station is on the red line, a short walk from Terminal 1 arrivals. The metro to Saldanha takes about 18 minutes and costs €1.92. A pre-booked transfer is the calmer choice late at night, with children, or with more bags than hands.": "A estação do aeroporto fica na linha vermelha, a pé das chegadas do Terminal 1. O metro até Saldanha demora cerca de 18 minutos e custa 1,92 €. Um transfer pré-reservado é a opção mais calma à noite, com crianças, ou com mais malas do que mãos.",
   "Three ways in": "Três maneiras de chegar",
   "Metro, taxi, pre-booked car": "Metro, táxi, carro reservado",
   "1. Metro, red line.": "1. Metro, linha vermelha.",
@@ -324,5 +324,6 @@
   "Cascais does not need a booking. The train from Cais do Sodré is the plan:": "Cascais não precisa de reserva. O comboio a partir do Cais do Sodré é o plano:",
   "Cascais in a day": "Cascais num dia",
   ". Tile shops and one more miradouro can wait until you are in Lisbon.": ". Lojas de azulejos e mais um miradouro podem esperar até estar em Lisboa.",
-  "Pena, Jerónimos, Oceanário, the bed, and the airport only when you need a car.": "Pena, Jerónimos, Oceanário, a cama, e o aeroporto só quando for preciso um carro."
+  "Pena, Jerónimos, Oceanário, the bed, and the airport only when you need a car.": "Pena, Jerónimos, Oceanário, a cama, e o aeroporto só quando for preciso um carro.",
+  "A fixed-price car at arrivals, when the metro is a bad idea. Same public price; this is an affiliate link.": "Um carro a preço fixo à chegada, quando o metro não é boa ideia. O mesmo preço público; este é um link de afiliado."
 }
