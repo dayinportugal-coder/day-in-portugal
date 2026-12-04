@@ -434,7 +434,18 @@ def update_sitemap() -> None:
             continue  # Portuguese-only pages: language copies canonicalise to the root URL
         for lang in LANGS:
             new = localize_href(loc, lang)
-            lines.append(f"  <url><loc>{new}</loc><lastmod>2026-11-06</lastmod></url>")
+            parts = [part for part in urlparse(new).path.split("/") if part]
+            if not parts or parts[0] != lang:
+                continue
+            rest = "/".join(parts[1:])
+            candidates = [ROOT / lang / "index.html"] if rest == "" else [
+                ROOT / lang / (rest + ".html"),
+                ROOT / lang / rest / "index.html",
+                ROOT / lang / rest,
+            ]
+            if not any(cand.is_file() for cand in candidates):
+                continue
+            lines.append(f"  <url><loc>{new}</loc><lastmod>2026-12-04</lastmod></url>")
             added += 1
     lines.append("</urlset>")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

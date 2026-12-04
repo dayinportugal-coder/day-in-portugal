@@ -606,6 +606,7 @@ window.DIP_EXP = (function () {
   "fc": "Free cancellation",
   "checked": "Checked",
   "details": "Details",
+  "detailsEn": "Details",
   "group": "per group up to 4",
   "person": "per person"
  },
@@ -631,6 +632,7 @@ window.DIP_EXP = (function () {
   "fc": "Cancelamento grátis",
   "checked": "Visto a",
   "details": "Detalhes",
+  "detailsEn": "Detalhes (em inglês)",
   "group": "por grupo até 4",
   "person": "por pessoa"
  },
@@ -656,6 +658,7 @@ window.DIP_EXP = (function () {
   "fc": "Cancelación gratuita",
   "checked": "Visto el",
   "details": "Detalles",
+  "detailsEn": "Detalles (en inglés)",
   "group": "por grupo de hasta 4",
   "person": "por persona"
  },
@@ -681,6 +684,7 @@ window.DIP_EXP = (function () {
   "fc": "Annulation gratuite",
   "checked": "Vu le",
   "details": "Détails",
+  "detailsEn": "Détails (en anglais)",
   "group": "par groupe jusqu’à 4",
   "person": "par personne"
  },
@@ -706,6 +710,7 @@ window.DIP_EXP = (function () {
   "fc": "Kostenlose Stornierung",
   "checked": "Geprüft am",
   "details": "Details",
+  "detailsEn": "Details (auf Englisch)",
   "group": "pro Gruppe bis 4",
   "person": "pro Person"
  }

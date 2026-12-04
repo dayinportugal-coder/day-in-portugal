@@ -57,7 +57,9 @@
     var ctas = el("div", { "class": "xp-ctas" });
     if (item.href) {
       ctas.appendChild(el("a", { "class": "btn xp-book", href: D.track(item.href, tag), rel: "sponsored nofollow noopener", target: "_blank", "data-exp": item.id, html: U.book + '<span class="sr-only"> ' + U.newtab + "</span>" }));
-      ctas.appendChild(el("a", { "class": "xp-guide", href: page, text: U.details }));
+      var detailAttrs = { "class": "xp-guide", href: page, text: LANG === "en" ? U.details : U.detailsEn, hreflang: "en" };
+      if (LANG !== "en") detailAttrs.lang = "en";
+      ctas.appendChild(el("a", detailAttrs));
     } else {
       ctas.appendChild(el("a", { "class": "btn xp-book is-ghost", href: guideHref(item.guide), text: U.guide }));
     }
