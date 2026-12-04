@@ -262,7 +262,7 @@ def set_language_head(soup: BeautifulSoup, lang: str, source_canonical: str) -> 
     for code in HREFLANG:
         href = localize_href(source_canonical, code)
         tag = soup.new_tag("link", rel="alternate", href=href)
-        tag["hreflang"] = code
+        tag["hreflang"] = "pt-PT" if code == "pt" else code
         tags.append(tag)
     xdefault = soup.new_tag("link", rel="alternate", href=localize_href(source_canonical, "en"))
     xdefault["hreflang"] = "x-default"
@@ -354,7 +354,7 @@ def build_language(lang: str, allow_missing: bool) -> int:
 
 
 def hreflang_block(canonical: str) -> str:
-    lines = [f'<link rel="alternate" hreflang="{code}" href="{localize_href(canonical, code)}" />' for code in HREFLANG]
+    lines = [f'<link rel="alternate" hreflang="{"pt-PT" if code == "pt" else code}" href="{localize_href(canonical, code)}" />' for code in HREFLANG]
     lines.append(f'<link rel="alternate" hreflang="x-default" href="{localize_href(canonical, "en")}" />')
     return "\n  ".join(lines)
 

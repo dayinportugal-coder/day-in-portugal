@@ -28,7 +28,7 @@
       help_note: "Não somos o Google e esta página não está afiliada com a Google. O link gerado é o endereço público com que o Google abre o formulário «escrever avaliação». O nome e o Place ID ficam só no seu navegador, a não ser que depois se inscreva na lista de espera.",
       cta_h2: "Quer receber os pedidos de avaliação automáticos por SMS/email?",
       cta_p: "Esta ferramenta entrega o QR e o cartaz. Se quiser mensagens prontas e o envio dos pedidos de avaliação aos seus clientes, pode entrar na lista de espera do serviço completo, sem pagamento e sem compromisso, e reservar o preço de lançamento de 79 €.",
-      cta_link: "Ver a lista de espera em /avaliacoes-google",
+      cta_link: "Ver a lista de espera em /pt/avaliacoes-google",
       wl_negocio: "Nome do negócio",
       wl_email: "Email",
       wl_reserva: "<strong>Quero reservar o preço de lançamento</strong> (79 €), sem pagamento e sem compromisso de compra.",
@@ -45,7 +45,7 @@
       poster_sub: "Leave us a Google review",
       poster_scan: "Aponte a câmara do telemóvel para este código",
       poster_scan_en: "Point your phone camera at this code",
-      poster_foot: "Cartaz gerado em dayinportugal.com/qr-avaliacoes",
+      poster_foot: "Cartaz gerado em dayinportugal.com/pt/qr-avaliacoes",
       fallback_name: "A sua avaliação"
     },
     en: {
@@ -75,7 +75,7 @@
       help_note: "We are not Google and this page is not affiliated with Google. The link we generate is Google’s public “write a review” address. The name and Place ID stay in your browser, unless you later join the waitlist.",
       cta_h2: "Want review requests sent automatically by SMS or email?",
       cta_p: "This tool gives you the QR and the poster. If you also want ready-made messages and a way to send review requests to your customers, you can join the waitlist for the full service, with no payment and no obligation, and reserve the launch price of €79.",
-      cta_link: "See the waitlist at /avaliacoes-google",
+      cta_link: "See the waitlist at /pt/avaliacoes-google",
       wl_negocio: "Business name",
       wl_email: "Email",
       wl_reserva: "<strong>I want to reserve the launch price</strong> (€79), with no payment and no obligation to buy.",
@@ -92,7 +92,7 @@
       poster_sub: "A sua avaliação no Google",
       poster_scan: "Point your phone camera at this code",
       poster_scan_en: "Aponte a câmara do telemóvel para este código",
-      poster_foot: "Poster made at dayinportugal.com/qr-avaliacoes",
+      poster_foot: "Poster made at dayinportugal.com/pt/qr-avaliacoes",
       fallback_name: "Your review"
     }
   };
@@ -473,7 +473,7 @@
     if (aviso && aviso.checked) {
       body += nl + "Aceito receber um email com o aviso de lançamento.";
     }
-    body += nl + nl + "Origem: ferramenta grátis /qr-avaliacoes";
+    body += nl + nl + "Origem: ferramenta grátis /pt/qr-avaliacoes";
     var url = "mailto:dayinportugal@gmail.com?subject=" +
       encodeURIComponent("Avaliações Google - reserva do preço de lançamento") + "&body=" + encodeURIComponent(body);
     window.location.href = url;

@@ -29,3 +29,57 @@
 /fr/cartao-de-grupo      /pt/cartao-de-grupo         301!
 /de/cartao-de-grupo      /pt/cartao-de-grupo         301!
 
+# .html and trailing-slash forms of those tools, so the old files are not served.
+/vsme-simples.html            /pt/vsme-simples            301!
+/vsme-simples/                /pt/vsme-simples            301!
+/es/vsme-simples.html         /pt/vsme-simples            301!
+/es/vsme-simples/             /pt/vsme-simples            301!
+/fr/vsme-simples.html         /pt/vsme-simples            301!
+/fr/vsme-simples/             /pt/vsme-simples            301!
+/de/vsme-simples.html         /pt/vsme-simples            301!
+/de/vsme-simples/             /pt/vsme-simples            301!
+/avaliacoes-google.html       /pt/avaliacoes-google       301!
+/avaliacoes-google/           /pt/avaliacoes-google       301!
+/es/avaliacoes-google.html    /pt/avaliacoes-google       301!
+/es/avaliacoes-google/        /pt/avaliacoes-google       301!
+/fr/avaliacoes-google.html    /pt/avaliacoes-google       301!
+/fr/avaliacoes-google/        /pt/avaliacoes-google       301!
+/de/avaliacoes-google.html    /pt/avaliacoes-google       301!
+/de/avaliacoes-google/        /pt/avaliacoes-google       301!
+/menu-qr.html                 /pt/menu-qr                 301!
+/menu-qr/                     /pt/menu-qr                 301!
+/es/menu-qr.html              /pt/menu-qr                 301!
+/es/menu-qr/                  /pt/menu-qr                 301!
+/fr/menu-qr.html              /pt/menu-qr                 301!
+/fr/menu-qr/                  /pt/menu-qr                 301!
+/de/menu-qr.html              /pt/menu-qr                 301!
+/de/menu-qr/                  /pt/menu-qr                 301!
+/qr-avaliacoes.html           /pt/qr-avaliacoes           301!
+/qr-avaliacoes/               /pt/qr-avaliacoes           301!
+/es/qr-avaliacoes.html        /pt/qr-avaliacoes           301!
+/es/qr-avaliacoes/            /pt/qr-avaliacoes           301!
+/fr/qr-avaliacoes.html        /pt/qr-avaliacoes           301!
+/fr/qr-avaliacoes/            /pt/qr-avaliacoes           301!
+/de/qr-avaliacoes.html        /pt/qr-avaliacoes           301!
+/de/qr-avaliacoes/            /pt/qr-avaliacoes           301!
+/ecra-tv.html                 /pt/ecra-tv                 301!
+/ecra-tv/                     /pt/ecra-tv                 301!
+/es/ecra-tv.html              /pt/ecra-tv                 301!
+/es/ecra-tv/                  /pt/ecra-tv                 301!
+/fr/ecra-tv.html              /pt/ecra-tv                 301!
+/fr/ecra-tv/                  /pt/ecra-tv                 301!
+/de/ecra-tv.html              /pt/ecra-tv                 301!
+/de/ecra-tv/                  /pt/ecra-tv                 301!
+/cartao-de-grupo.html         /pt/cartao-de-grupo         301!
+/cartao-de-grupo/             /pt/cartao-de-grupo         301!
+/es/cartao-de-grupo.html      /pt/cartao-de-grupo         301!
+/es/cartao-de-grupo/          /pt/cartao-de-grupo         301!
+/fr/cartao-de-grupo.html      /pt/cartao-de-grupo         301!
+/fr/cartao-de-grupo/          /pt/cartao-de-grupo         301!
+/de/cartao-de-grupo.html      /pt/cartao-de-grupo         301!
+/de/cartao-de-grupo/          /pt/cartao-de-grupo         301!
+
+# The language audit is an internal note. Do not publish it.
+/LANG_AUDIT.md          /404.html   404!
+/tools/LANG_AUDIT.md    /404.html   404!
+

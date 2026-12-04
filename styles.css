@@ -453,6 +453,11 @@ section{margin-top:4.5rem}
 .site-foot .social a:hover{border-color:#ffb795;color:#ffb795}
 .foot-col.pt{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
 .foot-base{max-width:1240px;padding:1.2rem 1.25rem 2.4rem;border-top:1px solid rgba(255,255,255,.1);color:#9a8f82}
+/* The help bubble sits on the © line, and on the home page the sticky Book bar sits under it. */
+@media (max-width:759px){
+  .foot-base{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+  body.home .foot-base{padding-bottom:calc(9.5rem + env(safe-area-inset-bottom))}
+}
 .foot-base a{color:#c9bfb2}
 .site-foot .dip-consent-reopen{color:#c9bfb2}
 .site-foot .price{background:rgba(255,255,255,.08);color:#ffb795}

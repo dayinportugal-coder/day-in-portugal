@@ -21,7 +21,7 @@ Netmend (or any other site) can copy this set. There are **five** languages. Por
 - The choice is remembered in **`localStorage`** under `dip-lang` (not a cookie). A click also sets `sessionStorage` `dip-lang-link` so the next load knows the visitor just used the switcher.
 - Only the **English homepage** (`/` or `/index.html`) redirects to a saved non-English language. It does not redirect bots, back/forward navigations, or arrivals that just came from the switcher.
 - If `page-langs.js` (`window.DIP_PAGES`) says the current page does not exist in the chosen language, the switcher goes to that language’s homepage instead of a missing URL.
-- Translated guide pages carry `<link rel="alternate" hreflang="…">` for `en`, `es`, `fr`, `de`, `pt` and `x-default` (the English URL).
+- Translated guide pages carry `<link rel="alternate" hreflang="…">` for `en`, `es`, `fr`, `de`, `pt-PT` and `x-default` (the English URL). The URL folder stays `/pt/`; only the hreflang code is `pt-PT`.
 - Experience detail pages (`/experiences/…`) exist only in English. Home-page “Details” links say so in the other languages.
 - Six business tools are **only in European Portuguese**. Their canonical URL is `/pt/…`. Root, `/es/`, `/fr/` and `/de/` copies 301 to that URL (`_redirects`, forced). They are listed only under `pt` in `DIP_PAGES`.
 
@@ -40,7 +40,7 @@ Counts are replacements applied in this change. “Every translated page” mean
 | `pt/portugal-d7-visa.html`, `pt/portugal-d8-digital-nomad-visa.html` and the pt JSON | pt-PT | Pre-1990 spelling “exactamente”. | “exatamente” (Acordo Ortográfico; “de facto” and “secção” were already correct European forms and were left as they are). |
 | `pt/lisbon-airport-transfer.html` | pt-PT | Article headline in JSON-LD was a lowercase fragment: “do aeroporto de Lisboa à cidade”. | “Do aeroporto de Lisboa à cidade”. |
 | `/fr/` pages with the “Tout voir:” hub link | fr | Missing the space French typography uses before a colon. | “Tout voir :” (29). |
-| Root `vsme-simples.html`, `avaliacoes-google.html`, `menu-qr.html`, `qr-avaliacoes.html`, `ecra-tv.html`, `cartao-de-grupo.html` | were `lang="en"` with a Portuguese body and English chrome (“Keep planning”, “Related guides”, “Skip to content”, English card titles) | The pages are European Portuguese business offers. | `html lang="pt-PT"`, Portuguese chrome (79 strings), canonical `https://dayinportugal.com/pt/…`, `noindex` on the non-canonical copies. `/pt/…` is indexed, with `hreflang="pt"` and `x-default`. |
+| Root `vsme-simples.html`, `avaliacoes-google.html`, `menu-qr.html`, `qr-avaliacoes.html`, `ecra-tv.html`, `cartao-de-grupo.html` | were `lang="en"` with a Portuguese body and English chrome (“Keep planning”, “Related guides”, “Skip to content”, English card titles) | The pages are European Portuguese business offers. | `html lang="pt-PT"`, Portuguese chrome (79 strings), canonical `https://dayinportugal.com/pt/…`, `noindex` on the non-canonical copies. `/pt/…` is indexed, with `hreflang="pt-PT"` and `x-default`. |
 | Copies under `/es/`, `/fr/`, `/de/` of those six tools | es, fr, de | `html lang` matched the folder, but the body is Portuguese. | Canonical moved to `/pt/…`, `noindex`, and a forced 301 in `_redirects` so visitors land on the Portuguese page. 18 files. |
 | `sitemap.xml` | all | Language URLs were a flat list, without `xhtml:link` alternates, and it omitted some real URLs while the Portuguese-only tools were not grouped on the Portuguese URL. | Rebuilt: 81 page groups, 229 URLs, each with `hreflang` only for languages that actually exist. `x-default` is English, or the Portuguese URL when that page exists only in Portuguese. 404, noindex demos, and `/douro` (which 301s to `/douro-day`) are omitted. |
 | Shop and QR images (`loja.html`, `qr-avaliacoes.html`, each language) | all | A few images had no `loading="lazy"`. | `loading="lazy"` and `decoding="async"` on 15 images. Heroes with `fetchpriority="high"` were left eager. |
@@ -63,13 +63,11 @@ HTML files actually in the tree. Netlify serves extensionless URLs (`porto-guide
 ## en (97 HTML files)
 - `404.html`
 - `airport-transfers.html`
-- `avaliacoes-google.html`
 - `aveiro-day-trip.html`
 - `book-first.html`
 - `book.html`
 - `braga-guimaraes-day-trip.html`
 - `bring.html`
-- `cartao-de-grupo.html`
 - `cascais-day-trip.html`
 - `credits.html`
 - `d7-vs-d8-visa-portugal.html`
@@ -91,7 +89,6 @@ HTML files actually in the tree. Netlify serves extensionless URLs (`porto-guide
 - `douro-day.html`
 - `douro-planner/index.html`
 - `douro.html`
-- `ecra-tv.html`
 - `evora-day-trip.html`
 - `experiences/alfama-self-guided-audio-walk-lisbon.html`
 - `experiences/aveiro-costa-nova-day-trip-from-porto.html`
@@ -125,7 +122,6 @@ HTML files actually in the tree. Netlify serves extensionless URLs (`porto-guide
 - `lisbon-where-to-stay.html`
 - `livraria-lello-tickets.html`
 - `loja.html`
-- `menu-qr.html`
 - `move-to-portugal-2026.html`
 - `moving-to-portugal-from-the-uk.html`
 - `moving-to-portugal-from-the-usa.html`
@@ -152,17 +148,14 @@ HTML files actually in the tree. Netlify serves extensionless URLs (`porto-guide
 - `povoa-base.html`
 - `privacidade-servicos.html`
 - `privacy.html`
-- `qr-avaliacoes.html`
 - `rent-car.html`
 - `renting-in-portugal-as-a-foreigner.html`
 - `sintra-day-trip.html`
 - `stay.html`
-- `vsme-simples.html`
 
 ## es (51 HTML files)
 - `es/404.html`
 - `es/airport-transfers.html`
-- `es/avaliacoes-google.html`
 - `es/aveiro-day-trip.html`
 - `es/book-first.html`
 - `es/book.html`
@@ -192,7 +185,6 @@ HTML files actually in the tree. Netlify serves extensionless URLs (`porto-guide
 - `es/lisbon-where-to-stay.html`
 - `es/livraria-lello-tickets.html`
 - `es/loja.html`
-- `es/menu-qr.html`
 - `es/moving-to-portugal.html`
 - `es/negocios/index.html`
 - `es/porto-3-days.html`
@@ -206,16 +198,13 @@ HTML files actually in the tree. Netlify serves extensionless URLs (`porto-guide
 - `es/povoa-base.html`
 - `es/privacidade-servicos.html`
 - `es/privacy.html`
-- `es/qr-avaliacoes.html`
 - `es/rent-car.html`
 - `es/sintra-day-trip.html`
 - `es/stay.html`
-- `es/vsme-simples.html`
 
 ## fr (51 HTML files)
 - `fr/404.html`
 - `fr/airport-transfers.html`
-- `fr/avaliacoes-google.html`
 - `fr/aveiro-day-trip.html`
 - `fr/book-first.html`
 - `fr/book.html`
@@ -245,7 +234,6 @@ HTML files actually in the tree. Netlify serves extensionless URLs (`porto-guide
 - `fr/lisbon-where-to-stay.html`
 - `fr/livraria-lello-tickets.html`
 - `fr/loja.html`
-- `fr/menu-qr.html`
 - `fr/moving-to-portugal.html`
 - `fr/negocios/index.html`
 - `fr/porto-3-days.html`
@@ -259,16 +247,13 @@ HTML files actually in the tree. Netlify serves extensionless URLs (`porto-guide
 - `fr/povoa-base.html`
 - `fr/privacidade-servicos.html`
 - `fr/privacy.html`
-- `fr/qr-avaliacoes.html`
 - `fr/rent-car.html`
 - `fr/sintra-day-trip.html`
 - `fr/stay.html`
-- `fr/vsme-simples.html`
 
 ## de (51 HTML files)
 - `de/404.html`
 - `de/airport-transfers.html`
-- `de/avaliacoes-google.html`
 - `de/aveiro-day-trip.html`
 - `de/book-first.html`
 - `de/book.html`
@@ -298,7 +283,6 @@ HTML files actually in the tree. Netlify serves extensionless URLs (`porto-guide
 - `de/lisbon-where-to-stay.html`
 - `de/livraria-lello-tickets.html`
 - `de/loja.html`
-- `de/menu-qr.html`
 - `de/moving-to-portugal.html`
 - `de/negocios/index.html`
 - `de/porto-3-days.html`
@@ -312,11 +296,9 @@ HTML files actually in the tree. Netlify serves extensionless URLs (`porto-guide
 - `de/povoa-base.html`
 - `de/privacidade-servicos.html`
 - `de/privacy.html`
-- `de/qr-avaliacoes.html`
 - `de/rent-car.html`
 - `de/sintra-day-trip.html`
 - `de/stay.html`
-- `de/vsme-simples.html`
 
 ## pt (53 HTML files)
 - `pt/404.html`
