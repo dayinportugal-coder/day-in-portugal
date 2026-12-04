@@ -120,7 +120,20 @@ HUB_TEXT = {
  },
 }
 
+PT_ONLY_PATHS = {"/vsme-simples", "/avaliacoes-google", "/menu-qr", "/qr-avaliacoes", "/ecra-tv", "/cartao-de-grupo"}
+
 def lp(lang, bare):
+    """Public URL. Portuguese-only tools always resolve to /pt/…"""
+    if bare in PT_ONLY_PATHS:
+        return "/pt" + bare
+    if lang == "en": return bare
+    if bare == "/": return f"/{lang}/"
+    return f"/{lang}{bare}"
+
+def source_url(lang, bare):
+    """File URL for a language. Portuguese-only tools have a file only under /pt/."""
+    if bare in PT_ONLY_PATHS:
+        return "/pt" + bare if lang == "pt" else None
     if lang == "en": return bare
     if bare == "/": return f"/{lang}/"
     return f"/{lang}{bare}"
@@ -132,7 +145,8 @@ def fs_for(url):
     return Path(str(p) + ".html")
 
 def exists(lang, bare):
-    return fs_for(lp(lang, bare)).is_file()
+    url = source_url(lang, bare)
+    return url is not None and fs_for(url).is_file()
 
 def url_of(rel):
     u = "/" + rel
@@ -154,8 +168,9 @@ META = {}
 def meta(lang, bare):
     key = (lang, bare)
     if key in META: return META[key]
-    f = fs_for(lp(lang, bare))
-    if not f.is_file(): META[key] = None; return None
+    url = source_url(lang, bare)
+    f = fs_for(url) if url else None
+    if f is None or not f.is_file(): META[key] = None; return None
     s = f.read_text(encoding="utf-8")
     s = re.sub(r"<!-- ia:(related|home|search) -->.*?<!-- /ia:\1 -->", "", s, flags=re.S)
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
@@ -215,21 +230,105 @@ def cat_of(bare):
 
 def esc(s): return html.escape(s, quote=True)
 
+# One-line teasers for English-only moving guides. Keys are the truncated English blurbs.
+MOVING_TEASERS = {
+ "es": {
+  "A practical 2026 checklist for moving to Portugal: D7 or D8 visa, NIF, AIMA residence permit, official income figures…": "Una lista práctica para mudarse a Portugal en 2026: visado D7 o D8, NIF, permiso de residencia AIMA y cifras oficiales de ingresos…",
+  "D7 vs D8 Portugal visa in 2026: the D7 uses percentages of the €920 minimum wage for pensions and passive income; the D8…": "Visado D7 o D8 de Portugal en 2026: el D7 usa porcentajes del salario mínimo de €920 para pensiones e ingresos pasivos; el D8…",
+  "Free calculator: do you meet the 2026 income rule for the Portugal D7 or D8 visa? Household figures from the €920 minimum…": "Calculadora gratuita: ¿cumple la regla de ingresos de 2026 del visado D7 o D8 de Portugal? Cifras del hogar a partir del mínimo de €920…",
+  "A practical 2026 document checklist for Portugal’s D7 and D8 visas, built from the official MNE and AIMA lists: income…": "Lista práctica de documentos de 2026 para los visados D7 y D8 de Portugal, a partir de las listas oficiales del MNE y de AIMA: ingresos…",
+  "After a D7 or D8 visa, AIMA issues the residence permit. Official routes in 2026: the contact form for holders of a…": "Tras un visado D7 o D8, AIMA expide el permiso de residencia. Vías oficiales en 2026: el formulario de contacto para titulares de un…",
+  "Family reunification in Portugal: AIMA’s two official routes under article 98 (family still abroad, or already in…": "Reagrupación familiar en Portugal: las dos vías oficiales de AIMA del artículo 98 (familia aún en el extranjero, o ya en…",
+  "How to apply for a Portuguese tax number (NIF) and social security number (NISS): official routes, documents, and links…": "Cómo pedir el NIF y el NISS portugueses: vías oficiales, documentos y enlaces…",
+  "How to open a Portuguese bank account as a foreigner: why a NIF comes first, what Banco de Portugal says about the…": "Cómo abrir una cuenta bancaria portuguesa siendo extranjero: por qué el NIF va primero y qué dice el Banco de Portugal sobre…",
+  "Portugal tax residency in 2026: the 183-day rule and habitual home in article 16 of the IRS Code, and the IFICI regime…": "Residencia fiscal en Portugal en 2026: la regla de los 183 días y la vivienda habitual del artículo 16 del Código del IRS, y el régimen IFICI…",
+  "Healthcare in Portugal for foreigners in 2026: how to get an SNS user number (gov.pt), why the number alone does not mean…": "Sanidad en Portugal para extranjeros en 2026: cómo obtener el número de utente del SNS (gov.pt) y por qué el número por sí solo no significa…",
+  "Renting in Portugal as a foreigner: why you need a NIF, how the landlord reports the contract to the tax authority, stamp…": "Alquilar en Portugal siendo extranjero: por qué hace falta un NIF, cómo el casero comunica el contrato a Hacienda, el impuesto…",
+  "Portugal cost of living in 2026 using official figures: INE median new rents for Q2 2026 (10.17 €/m² nationally, 17.79 in…": "Coste de vida en Portugal en 2026 con cifras oficiales: alquileres nuevos medianos del INE en el 2.º trimestre de 2026 (10.17 €/m² en el país, 17.79 en…",
+  "Lisbon cost of living in 2026, from official INE data: the municipal median new rent was 17.79 €/m² in Q2 2026, versus…": "Coste de vida en Lisboa en 2026, con datos oficiales del INE: el alquiler nuevo mediano municipal fue 17.79 €/m² en el 2.º trimestre de 2026, frente a…",
+  "Porto cost of living in 2026 from official INE data: the Porto metropolitan area median new rent was 10.83 €/m² in Q2…": "Coste de vida en Oporto en 2026 con datos oficiales del INE: el alquiler nuevo mediano del área metropolitana fue 10.83 €/m² en el 2.º trimestre…",
+  "UK citizens moving to Portugal in 2026 need a national visa (usually D7 or D8). Brexit ended freedom of movement.…": "Quien llega del Reino Unido en 2026 necesita un visado nacional (normalmente D7 o D8). El Brexit acabó con la libre circulación.…",
+  "US citizens moving to Portugal in 2026 need a national visa (usually D7 or D8) from a Portuguese consulate, then an AIMA…": "Quien llega de Estados Unidos en 2026 necesita un visado nacional (normalmente D7 o D8) en un consulado portugués y después un permiso de AIMA…",
+ },
+ "fr": {
+  "A practical 2026 checklist for moving to Portugal: D7 or D8 visa, NIF, AIMA residence permit, official income figures…": "Une liste pratique pour s’installer au Portugal en 2026 : visa D7 ou D8, NIF, titre de séjour AIMA et chiffres officiels de revenus…",
+  "D7 vs D8 Portugal visa in 2026: the D7 uses percentages of the €920 minimum wage for pensions and passive income; the D8…": "Visa D7 ou D8 pour le Portugal en 2026 : le D7 utilise des pourcentages du salaire minimum de €920 pour les pensions et les revenus passifs ; le D8…",
+  "Free calculator: do you meet the 2026 income rule for the Portugal D7 or D8 visa? Household figures from the €920 minimum…": "Calculateur gratuit : respectez-vous la règle de revenus 2026 du visa D7 ou D8 pour le Portugal ? Chiffres du foyer à partir du minimum de €920…",
+  "A practical 2026 document checklist for Portugal’s D7 and D8 visas, built from the official MNE and AIMA lists: income…": "Liste pratique des documents 2026 pour les visas D7 et D8 du Portugal, d’après les listes officielles du MNE et de l’AIMA : revenus…",
+  "After a D7 or D8 visa, AIMA issues the residence permit. Official routes in 2026: the contact form for holders of a…": "Après un visa D7 ou D8, l’AIMA délivre le titre de séjour. Voies officielles en 2026 : le formulaire de contact pour les titulaires d’un…",
+  "Family reunification in Portugal: AIMA’s two official routes under article 98 (family still abroad, or already in…": "Regroupement familial au Portugal : les deux voies officielles de l’AIMA au titre de l’article 98 (famille encore à l’étranger, ou déjà en…",
+  "How to apply for a Portuguese tax number (NIF) and social security number (NISS): official routes, documents, and links…": "Comment demander le NIF et le NISS portugais : voies officielles, documents et liens…",
+  "How to open a Portuguese bank account as a foreigner: why a NIF comes first, what Banco de Portugal says about the…": "Comment ouvrir un compte bancaire portugais en tant qu’étranger : pourquoi le NIF vient d’abord, et ce que dit la Banque du Portugal sur…",
+  "Portugal tax residency in 2026: the 183-day rule and habitual home in article 16 of the IRS Code, and the IFICI regime…": "Résidence fiscale au Portugal en 2026 : la règle des 183 jours et le foyer habituel de l’article 16 du code de l’IRS, et le régime IFICI…",
+  "Healthcare in Portugal for foreigners in 2026: how to get an SNS user number (gov.pt), why the number alone does not mean…": "Santé au Portugal pour les étrangers en 2026 : comment obtenir un numéro d’utente du SNS (gov.pt), et pourquoi le numéro seul ne signifie pas…",
+  "Renting in Portugal as a foreigner: why you need a NIF, how the landlord reports the contract to the tax authority, stamp…": "Louer au Portugal en tant qu’étranger : pourquoi un NIF est nécessaire, comment le bailleur déclare le contrat au fisc, le droit de timbre…",
+  "Portugal cost of living in 2026 using official figures: INE median new rents for Q2 2026 (10.17 €/m² nationally, 17.79 in…": "Coût de la vie au Portugal en 2026 avec des chiffres officiels : loyers neufs médians de l’INE au 2e trimestre 2026 (10.17 €/m² au niveau national, 17.79 à…",
+  "Lisbon cost of living in 2026, from official INE data: the municipal median new rent was 17.79 €/m² in Q2 2026, versus…": "Coût de la vie à Lisbonne en 2026, d’après l’INE : le loyer neuf médian de la commune était de 17.79 €/m² au 2e trimestre 2026, contre…",
+  "Porto cost of living in 2026 from official INE data: the Porto metropolitan area median new rent was 10.83 €/m² in Q2…": "Coût de la vie à Porto en 2026 d’après l’INE : le loyer neuf médian de l’aire métropolitaine de Porto était de 10.83 €/m² au 2e trimestre…",
+  "UK citizens moving to Portugal in 2026 need a national visa (usually D7 or D8). Brexit ended freedom of movement.…": "Les citoyens du Royaume-Uni qui s’installent au Portugal en 2026 ont besoin d’un visa national (en général D7 ou D8). Le Brexit a mis fin à la libre circulation.…",
+  "US citizens moving to Portugal in 2026 need a national visa (usually D7 or D8) from a Portuguese consulate, then an AIMA…": "Les citoyens des États-Unis qui s’installent au Portugal en 2026 ont besoin d’un visa national (en général D7 ou D8) auprès d’un consulat portugais, puis d’un titre AIMA…",
+ },
+ "de": {
+  "A practical 2026 checklist for moving to Portugal: D7 or D8 visa, NIF, AIMA residence permit, official income figures…": "Eine praktische Checkliste für den Umzug nach Portugal 2026: Visum D7 oder D8, NIF, AIMA-Aufenthaltstitel und offizielle Einkommenszahlen…",
+  "D7 vs D8 Portugal visa in 2026: the D7 uses percentages of the €920 minimum wage for pensions and passive income; the D8…": "Visum D7 oder D8 für Portugal 2026: das D7 nutzt Prozentsätze des Mindestlohns von €920 für Renten und passive Einkünfte; das D8…",
+  "Free calculator: do you meet the 2026 income rule for the Portugal D7 or D8 visa? Household figures from the €920 minimum…": "Kostenloser Rechner: erfüllen Sie die Einkommensregel 2026 für das Portugal-Visum D7 oder D8? Haushaltszahlen ab dem Mindestlohn von €920…",
+  "A practical 2026 document checklist for Portugal’s D7 and D8 visas, built from the official MNE and AIMA lists: income…": "Praktische Dokumentenliste 2026 für die Portugal-Visa D7 und D8, nach den offiziellen Listen von MNE und AIMA: Einkommen…",
+  "After a D7 or D8 visa, AIMA issues the residence permit. Official routes in 2026: the contact form for holders of a…": "Nach einem Visum D7 oder D8 stellt AIMA den Aufenthaltstitel aus. Offizielle Wege 2026: das Kontaktformular für Inhaber eines…",
+  "Family reunification in Portugal: AIMA’s two official routes under article 98 (family still abroad, or already in…": "Familiennachzug in Portugal: die zwei offiziellen Wege der AIMA nach Artikel 98 (Familie noch im Ausland oder bereits in…",
+  "How to apply for a Portuguese tax number (NIF) and social security number (NISS): official routes, documents, and links…": "So beantragen Sie die portugiesische Steuernummer (NIF) und die Sozialversicherungsnummer (NISS): offizielle Wege, Dokumente und Links…",
+  "How to open a Portuguese bank account as a foreigner: why a NIF comes first, what Banco de Portugal says about the…": "So eröffnen Sie als Ausländer ein portugiesisches Bankkonto: warum die NIF zuerst kommt und was die Banco de Portugal dazu sagt…",
+  "Portugal tax residency in 2026: the 183-day rule and habitual home in article 16 of the IRS Code, and the IFICI regime…": "Steuerwohnsitz in Portugal 2026: die 183-Tage-Regel und der gewöhnliche Wohnsitz in Artikel 16 des IRS-Gesetzes, und das IFICI-Regime…",
+  "Healthcare in Portugal for foreigners in 2026: how to get an SNS user number (gov.pt), why the number alone does not mean…": "Gesundheit in Portugal für Ausländer 2026: so bekommen Sie eine SNS-Nutzernummer (gov.pt), und warum die Nummer allein nicht bedeutet…",
+  "Renting in Portugal as a foreigner: why you need a NIF, how the landlord reports the contract to the tax authority, stamp…": "Mieten in Portugal als Ausländer: warum Sie eine NIF brauchen, wie der Vermieter den Vertrag dem Finanzamt meldet, die Stempelsteuer…",
+  "Portugal cost of living in 2026 using official figures: INE median new rents for Q2 2026 (10.17 €/m² nationally, 17.79 in…": "Lebenshaltungskosten in Portugal 2026 mit offiziellen Zahlen: mediane Neuvermietungen des INE im 2. Quartal 2026 (10.17 €/m² landesweit, 17.79 in…",
+  "Lisbon cost of living in 2026, from official INE data: the municipal median new rent was 17.79 €/m² in Q2 2026, versus…": "Lebenshaltungskosten in Lissabon 2026, nach offiziellen INE-Daten: die mediane Neuvermietung der Gemeinde lag im 2. Quartal 2026 bei 17.79 €/m², gegenüber…",
+  "Porto cost of living in 2026 from official INE data: the Porto metropolitan area median new rent was 10.83 €/m² in Q2…": "Lebenshaltungskosten in Porto 2026 nach offiziellen INE-Daten: die mediane Neuvermietung der Metropolregion Porto lag im 2. Quartal bei 10.83 €/m²…",
+  "UK citizens moving to Portugal in 2026 need a national visa (usually D7 or D8). Brexit ended freedom of movement.…": "Wer 2026 aus Großbritannien nach Portugal zieht, braucht ein nationales Visum (meist D7 oder D8). Der Brexit beendete die Freizügigkeit.…",
+  "US citizens moving to Portugal in 2026 need a national visa (usually D7 or D8) from a Portuguese consulate, then an AIMA…": "Wer 2026 aus den USA nach Portugal zieht, braucht ein nationales Visum (meist D7 oder D8) bei einem portugiesischen Konsulat und danach einen AIMA-Titel…",
+ },
+ "pt": {
+  "A practical 2026 checklist for moving to Portugal: D7 or D8 visa, NIF, AIMA residence permit, official income figures…": "Uma lista prática para mudar para Portugal em 2026: visto D7 ou D8, NIF, autorização de residência da AIMA e valores oficiais de rendimento…",
+  "D7 vs D8 Portugal visa in 2026: the D7 uses percentages of the €920 minimum wage for pensions and passive income; the D8…": "Visto D7 ou D8 para Portugal em 2026: o D7 usa percentagens do salário mínimo de €920 para pensões e rendimentos passivos; o D8…",
+  "Free calculator: do you meet the 2026 income rule for the Portugal D7 or D8 visa? Household figures from the €920 minimum…": "Calculadora grátis: cumpre a regra de rendimentos de 2026 do visto D7 ou D8 para Portugal? Valores do agregado a partir do mínimo de €920…",
+  "A practical 2026 document checklist for Portugal’s D7 and D8 visas, built from the official MNE and AIMA lists: income…": "Lista prática de documentos de 2026 para os vistos D7 e D8 de Portugal, a partir das listas oficiais do MNE e da AIMA: rendimentos…",
+  "After a D7 or D8 visa, AIMA issues the residence permit. Official routes in 2026: the contact form for holders of a…": "Depois de um visto D7 ou D8, a AIMA emite a autorização de residência. Vias oficiais em 2026: o formulário de contacto para titulares de uma…",
+  "Family reunification in Portugal: AIMA’s two official routes under article 98 (family still abroad, or already in…": "Reagrupamento familiar em Portugal: as duas vias oficiais da AIMA no artigo 98.º (família ainda no estrangeiro, ou já em…",
+  "How to apply for a Portuguese tax number (NIF) and social security number (NISS): official routes, documents, and links…": "Como pedir o NIF e o NISS portugueses: vias oficiais, documentos e ligações…",
+  "How to open a Portuguese bank account as a foreigner: why a NIF comes first, what Banco de Portugal says about the…": "Como abrir uma conta bancária portuguesa sendo estrangeiro: porque o NIF vem primeiro e o que o Banco de Portugal diz sobre…",
+  "Portugal tax residency in 2026: the 183-day rule and habitual home in article 16 of the IRS Code, and the IFICI regime…": "Residência fiscal em Portugal em 2026: a regra dos 183 dias e a habitação habitual do artigo 16.º do Código do IRS, e o regime IFICI…",
+  "Healthcare in Portugal for foreigners in 2026: how to get an SNS user number (gov.pt), why the number alone does not mean…": "Saúde em Portugal para estrangeiros em 2026: como obter o número de utente do SNS (gov.pt) e porque o número, por si, não significa…",
+  "Renting in Portugal as a foreigner: why you need a NIF, how the landlord reports the contract to the tax authority, stamp…": "Arrendar em Portugal sendo estrangeiro: porque precisa de um NIF, como o senhorio comunica o contrato à Autoridade Tributária, o imposto…",
+  "Portugal cost of living in 2026 using official figures: INE median new rents for Q2 2026 (10.17 €/m² nationally, 17.79 in…": "Custo de vida em Portugal em 2026 com números oficiais: rendas novas medianas do INE no 2.º trimestre de 2026 (10.17 €/m² no país, 17.79 em…",
+  "Lisbon cost of living in 2026, from official INE data: the municipal median new rent was 17.79 €/m² in Q2 2026, versus…": "Custo de vida em Lisboa em 2026, com dados oficiais do INE: a renda nova mediana do município foi 17.79 €/m² no 2.º trimestre de 2026, face a…",
+  "Porto cost of living in 2026 from official INE data: the Porto metropolitan area median new rent was 10.83 €/m² in Q2…": "Custo de vida no Porto em 2026 com dados oficiais do INE: a renda nova mediana da área metropolitana do Porto foi 10.83 €/m² no 2.º trimestre…",
+  "UK citizens moving to Portugal in 2026 need a national visa (usually D7 or D8). Brexit ended freedom of movement.…": "Quem chega do Reino Unido em 2026 precisa de um visto nacional (em regra D7 ou D8). O Brexit acabou com a livre circulação.…",
+  "US citizens moving to Portugal in 2026 need a national visa (usually D7 or D8) from a Portuguese consulate, then an AIMA…": "Quem chega dos EUA em 2026 precisa de um visto nacional (em regra D7 ou D8) num consulado português e, depois, de uma autorização da AIMA…",
+ },
+}
+
 def card(lang, bare, tag=None, alt_desc=True):
-    m = meta(lang, bare); en_only = False
-    if not m:
+    m = meta(lang, bare); en_only = False; pt_only = bare in PT_ONLY_PATHS
+    if not m and pt_only:
+        m = meta("pt", bare)
+    elif not m:
         m = meta("en", bare); en_only = True
     href = lp("en" if en_only else lang, bare)
     img_src = CARD_IMG.get(bare, m["img"])
     t = T[lang]
     desc = m["desc"]
     if len(desc) > 125: desc = desc[:122].rsplit(" ", 1)[0] + "…"
+    if en_only and lang != "en" and desc in MOVING_TEASERS.get(lang, {}):
+        desc = MOVING_TEASERS[lang][desc]
+        en_only_desc = False
+    else:
+        en_only_desc = en_only and lang != "en"
     badge = f'<span class="ia-badge">{esc(t["en_only"])}</span>' if en_only and lang != "en" else ""
+    lang_attr = ' lang="en"' if en_only_desc else ""
     tagh = f'<span class="ia-tag">{esc(tag)}</span>' if tag else ""
     return (f'<a class="ia-card" href="{href}"{" hreflang=\"en\"" if en_only and lang != "en" else ""}>'
             f'<img src="{card_img(img_src)}" width="640" height="427" alt="" loading="lazy" decoding="async" />'
             f'<span class="ia-card-body">{tagh}<strong>{esc(m["short"] if len(m["short"]) < len(m["title"]) and len(m["short"])>12 else m["title"])}</strong>'
-            f'<span class="ia-desc">{esc(desc)}</span>{badge}</span></a>')
+            f'<span class="ia-desc"{lang_attr}>{esc(desc)}</span>{badge}</span></a>')
 
 # ---- per-page injections
 def crumbs_html(lang, bare):
@@ -347,6 +446,9 @@ def manifest():
         if rel.startswith(("tools/", "includes/", "node_modules/", "social/")) or rel == "404.html" or rel.endswith("/404.html"): continue
         url = url_of(rel); lang = (re.match(r"(es|fr|de|pt)/", rel) or [None, "en"])[1]
         b = bare_of(url)
+        # Portuguese-only business tools live at /pt/. Other copies redirect there.
+        if b in ("/vsme-simples", "/avaliacoes-google", "/menu-qr", "/qr-avaliacoes", "/ecra-tv", "/cartao-de-grupo") and lang != "pt":
+            continue
         if b != "/" and b.endswith("/"): b = b[:-1]
         pages[lang].append(b)
     (ROOT / "page-langs.js").write_text("/* Generated by tools/site_ia.py: which pages exist in each language. */\nwindow.DIP_PAGES=" + json.dumps(pages, separators=(",", ":")) + ";\n", encoding="utf-8")

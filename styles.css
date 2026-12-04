@@ -453,6 +453,11 @@ section{margin-top:4.5rem}
 .site-foot .social a:hover{border-color:#ffb795;color:#ffb795}
 .foot-col.pt{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
 .foot-base{max-width:1240px;padding:1.2rem 1.25rem 2.4rem;border-top:1px solid rgba(255,255,255,.1);color:#9a8f82}
+/* The help bubble sits on the © line, and on the home page the sticky Book bar sits under it. */
+@media (max-width:759px){
+  .foot-base{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+  body.home .foot-base{padding-bottom:calc(9.5rem + env(safe-area-inset-bottom))}
+}
 .foot-base a{color:#c9bfb2}
 .site-foot .dip-consent-reopen{color:#c9bfb2}
 .site-foot .price{background:rgba(255,255,255,.08);color:#ffb795}
@@ -587,6 +592,8 @@ main table{display:block;max-width:100%;overflow-x:auto}
 .crumbs li[aria-current]{color:var(--ink);max-width:40ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crumbs a{text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
+/* Sticky header must not cover in-page targets (map, experiences, sections). */
+[id]{scroll-margin-top:5.25rem}
 
 /* cards */
 .ia-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.6rem 1.5rem;margin-bottom:1.2rem}
@@ -778,4 +785,18 @@ a.menu-link:hover{color:var(--ink)}
 .tile-body,
 .card-body{
   background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(32,27,22,.04));
+}
+
+/* Phone header: logo, search, menu and language on one row.
+   Social profiles stay in the footer, where there is room for the labels. */
+@media (max-width: 819px) {
+  .top-social { display: none; }
+  .top-inner { flex-wrap: nowrap; align-items: center; }
+  .logo { font-size: 1.18rem; min-width: 0; }
+  .menu-toggle { margin-left: auto; }
+  .lang-switch { margin-left: .15rem; }
+  .site-menu.is-open { z-index: 40; }
+  .menu-panel.is-mega { display: block; }
+  .menu-col { padding: .15rem 0 .4rem; }
+  .menu-col-h { margin: .35rem .4rem .1rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 }

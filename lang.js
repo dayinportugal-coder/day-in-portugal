@@ -134,7 +134,7 @@
         href: pageTarget(item.code),
         role: "menuitem",
         lang: item.code === "pt" ? "pt-PT" : item.code,
-        hreflang: item.code
+        hreflang: item.code === "pt" ? "pt-PT" : item.code
       });
       link.appendChild(make("img", { src: item.flag, alt: "", width: "28", height: "18", "aria-hidden": "true" }));
       link.appendChild(document.createTextNode(item.label));

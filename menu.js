@@ -89,12 +89,12 @@
       items: [
         { href: "/negocios/", label: "Business services" },
         { href: "/demos/", label: "AI assistant demos" },
-        { href: "/qr-avaliacoes", label: "Google review QR (PT)" },
-        { href: "/menu-qr", label: "Menu QR in 4 languages (PT)" },
-        { href: "/avaliacoes-google", label: "Google reviews (PT)" },
-        { href: "/ecra-tv", label: "Ecrã TV (PT)" },
-        { href: "/cartao-de-grupo", label: "Cartão de grupo (PT)" },
-        { href: "/vsme-simples", label: "VSME Simples (PT)" }
+        { href: "/pt/qr-avaliacoes", label: "Google review QR (PT)" },
+        { href: "/pt/menu-qr", label: "Menu QR in 4 languages (PT)" },
+        { href: "/pt/avaliacoes-google", label: "Google reviews (PT)" },
+        { href: "/pt/ecra-tv", label: "Ecrã TV (PT)" },
+        { href: "/pt/cartao-de-grupo", label: "Cartão de grupo (PT)" },
+        { href: "/pt/vsme-simples", label: "VSME Simples (PT)" }
       ]
     },
     {
@@ -147,8 +147,10 @@
   function tItem(href, fallback) {
     var table = I18N.items[LANG];
     if (!table) return fallback;
+    var bare = barePath(href);
     if (table[href + "|" + fallback]) return table[href + "|" + fallback];
-    return table[href] || fallback;
+    if (table[bare + "|" + fallback]) return table[bare + "|" + fallback];
+    return table[href] || table[bare] || fallback;
   }
 
   function tUi(key, fallback) {

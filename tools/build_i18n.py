@@ -262,7 +262,7 @@ def set_language_head(soup: BeautifulSoup, lang: str, source_canonical: str) -> 
     for code in HREFLANG:
         href = localize_href(source_canonical, code)
         tag = soup.new_tag("link", rel="alternate", href=href)
-        tag["hreflang"] = code
+        tag["hreflang"] = "pt-PT" if code == "pt" else code
         tags.append(tag)
     xdefault = soup.new_tag("link", rel="alternate", href=localize_href(source_canonical, "en"))
     xdefault["hreflang"] = "x-default"
@@ -354,7 +354,7 @@ def build_language(lang: str, allow_missing: bool) -> int:
 
 
 def hreflang_block(canonical: str) -> str:
-    lines = [f'<link rel="alternate" hreflang="{code}" href="{localize_href(canonical, code)}" />' for code in HREFLANG]
+    lines = [f'<link rel="alternate" hreflang="{"pt-PT" if code == "pt" else code}" href="{localize_href(canonical, code)}" />' for code in HREFLANG]
     lines.append(f'<link rel="alternate" hreflang="x-default" href="{localize_href(canonical, "en")}" />')
     return "\n  ".join(lines)
 
@@ -434,7 +434,18 @@ def update_sitemap() -> None:
             continue  # Portuguese-only pages: language copies canonicalise to the root URL
         for lang in LANGS:
             new = localize_href(loc, lang)
-            lines.append(f"  <url><loc>{new}</loc><lastmod>2026-11-06</lastmod></url>")
+            parts = [part for part in urlparse(new).path.split("/") if part]
+            if not parts or parts[0] != lang:
+                continue
+            rest = "/".join(parts[1:])
+            candidates = [ROOT / lang / "index.html"] if rest == "" else [
+                ROOT / lang / (rest + ".html"),
+                ROOT / lang / rest / "index.html",
+                ROOT / lang / rest,
+            ]
+            if not any(cand.is_file() for cand in candidates):
+                continue
+            lines.append(f"  <url><loc>{new}</loc><lastmod>2026-12-04</lastmod></url>")
             added += 1
     lines.append("</urlset>")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
