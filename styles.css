@@ -800,3 +800,6 @@ a.menu-link:hover{color:var(--ink)}
   .menu-col { padding: .15rem 0 .4rem; }
   .menu-col-h { margin: .35rem .4rem .1rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 }
+
+/* Mobile: smaller background for the follow block (SEO performance, 15 Dec 2026) */
+@media (max-width:759px){.follow{background-image:url(/img/sao-bento-station-900.webp)}}
