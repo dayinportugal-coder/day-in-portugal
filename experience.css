@@ -61,3 +61,14 @@
 .xp-guidebox li strong{font-size:.93rem}
 .xp-guidebox li small{color:var(--accent);font-weight:650}
 .xp-guidebox>p:last-child{margin:.9rem 0 0;font-weight:600}
+
+/* SEO text sections on experience pages (Dec 2026) */
+.xpp-more{display:grid;gap:1.4rem;margin-top:2.2rem}
+@media (min-width:860px){.xpp-more{grid-template-columns:1fr 1fr}}
+.xpp-more>section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.3rem}
+.xpp-more>section.xpp-wide{grid-column:1/-1}
+.xpp-more h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:.1rem 0 .6rem}
+.xpp-more h3{font-size:1rem;margin:1rem 0 .3rem}
+.xpp-more p,.xpp-more li{line-height:1.55}
+.xpp-more ul,.xpp-more ol{margin:.3rem 0 .6rem;padding-left:1.3rem}
+.xpp-more li{margin:.25rem 0}
