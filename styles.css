@@ -824,3 +824,10 @@ a.menu-link:hover{color:var(--ink)}
 main details { border-top: 1px solid var(--line); padding: .7rem 0; max-width: 44rem; }
 main details summary { cursor: pointer; font-weight: 600; }
 .pn-end { margin-top: 1.8rem; }
+
+/* dip:carta-pai-natal */
+.cp-exemplos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 680px; margin: 1.2rem 0 1.6rem; }
+.cp-exemplos figure { margin: 0; }
+.cp-exemplos img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 22px rgba(27,25,21,.18); }
+.cp-exemplos figcaption { margin-top: .4rem; text-align: center; }
+.cp-promo .pn-promo-media img { display: block; width: 100%; height: auto; }
