@@ -63,3 +63,5 @@ See also `img/CREDITS.md` for source URLs. Same photographers and licences as `/
 - `img/exp/pasteis-de-nata-{640,1200}.webp` — [Pastel de nata septembre 2015.jpg](https://commons.wikimedia.org/wiki/File:Pastel_de_nata_septembre_2015.jpg) — Claude Truong-Ngoc — CC BY-SA 3.0 — cropped 3:2, resized, WebP.
 - `img/exp/rabelo-evening-light-{640,1200}.webp` — Rabelo Boat, Evening Light on Porto (10247683023).jpg — François Philipp — CC BY 2.0 (listed above) — cropped 3:2, resized, WebP.
 - `img/termas-furnas-1600.webp` — [20170915 acores 0139 (48715952987).jpg](https://commons.wikimedia.org/wiki/File:20170915_acores_0139_(48715952987).jpg) — Monitotxi from Barcelona, Spain — CC BY-SA 2.0 — Parque Terra Nostra, Furnas; resized to 1600 px and converted to WebP.
+
+- img/og-lisboa.jpg — crop of img/lisboa/lisbon-from-sao-jorge-1600.webp; Photo: Jakub Hałun, CC BY 4.0, via Wikimedia Commons.

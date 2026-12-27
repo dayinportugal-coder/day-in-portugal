@@ -2144,4 +2144,16 @@
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://dayinportugal.com/pt/melhores-termas-portugal" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dayinportugal.com/pt/melhores-termas-portugal" />
   </url>
+  <url>
+    <loc>https://dayinportugal.com/porto-without-a-car</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayinportugal.com/porto-without-a-car" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayinportugal.com/porto-without-a-car" />
+  </url>
+  <url>
+    <loc>https://dayinportugal.com/lisbon-without-a-car</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dayinportugal.com/lisbon-without-a-car" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dayinportugal.com/lisbon-without-a-car" />
+  </url>
 </urlset>
